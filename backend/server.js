@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 
 const authRoutes = require('./routes/authRoutes');
+const goalRoutes = require('./routes/goalRoutes');
 
 const app = express();
 const PORT = 5000;
@@ -14,7 +15,7 @@ app.use(express.json());
 
 // Авторизация пользователей
 app.use('/api/auth', authRoutes);
-
+app.use('/api/goals', goalRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
