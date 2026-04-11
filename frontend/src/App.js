@@ -25,6 +25,10 @@ function App() {
                         element={<Dashboard />}
                     />
 
+                    <Route
+                        path="/profile" 
+                        element={<Profile />} />
+
                 </Routes>
 
             </Router>
