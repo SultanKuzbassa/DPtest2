@@ -16,6 +16,10 @@ const Layout = ({ children }) => {
                             Главная
                         </Nav.Link>
 
+                        <Nav.Link as={Link} to="/goals">
+                            Мои цели
+                        </Nav.Link>
+
                         <Nav.Link as={Link} to="/profile">
                             Профиль
                         </Nav.Link>

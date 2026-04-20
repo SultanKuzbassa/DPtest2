@@ -5,6 +5,8 @@ import { AuthProvider } from './context/AuthContext';
 
 import Auth from './pages/Auth';
 import Dashboard from './pages/Dashboard';
+import Profile from './pages/Profile';
+import Goals from './pages/Goals';
 
 
 function App() {
@@ -29,6 +31,10 @@ function App() {
                         path="/profile" 
                         element={<Profile />} />
 
+                    <Route
+                        path="/goals"
+                        element={<Goals />}
+                    />
                 </Routes>
 
             </Router>
