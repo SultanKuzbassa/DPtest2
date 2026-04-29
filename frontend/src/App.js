@@ -7,6 +7,7 @@ import Auth from './pages/Auth';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/Profile';
 import Goals from './pages/Goals';
+import Statistics from './pages/Statistics';
 
 
 function App() {
@@ -34,6 +35,11 @@ function App() {
                     <Route
                         path="/goals"
                         element={<Goals />}
+                    />
+
+                    <Route
+                        path="/statistics"
+                        element={<Statistics />}
                     />
                 </Routes>
 
