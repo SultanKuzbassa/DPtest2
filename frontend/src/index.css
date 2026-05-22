@@ -1,0 +1,331 @@
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50;
+  --success-color: #27ae60;
+  --warning-color: #f39c12;
+  --danger-color: #e74c3c;
+  --light-bg: #f8f9fa;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--light-bg);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Карточки */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Кнопки */
+.btn {
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), #2980b9);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2980b9, var(--primary-color));
+  transform: translateY(-1px);
+}
+
+/* Dropdown меню - выше всех карточек */
+.dropdown-menu {
+  z-index: 1050 !important;
+}
+
+.dropdown {
+  z-index: 1050;
+}
+
+/* Статусы задач */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.status-planned {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-in_progress {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.status-completed {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+/* Прогресс бар */
+.progress {
+  height: 8px;
+  border-radius: 4px;
+  background-color: #e9ecef;
+}
+
+.progress-bar {
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+}
+
+/* Боковая панель */
+.sidebar {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--secondary-color), #1a252f);
+  color: white;
+}
+
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.8);
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 4px 12px;
+  transition: all 0.2s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.sidebar .nav-link i {
+  margin-right: 10px;
+}
+
+/* Статистика карточки */
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.stat-card .stat-label {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+/* Форма входа */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.auth-card {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Список задач */
+.goal-item {
+  border-left: 4px solid var(--primary-color);
+  transition: all 0.2s;
+  overflow: visible;
+}
+
+.goal-item:hover {
+  background-color: rgba(52, 152, 219, 0.05);
+}
+
+.goal-item.priority-high {
+  border-left-color: var(--danger-color);
+}
+
+.goal-item.priority-medium {
+  border-left-color: var(--warning-color);
+}
+
+.goal-item.priority-low {
+  border-left-color: var(--success-color);
+}
+
+/* Приоритет бейджи */
+.priority-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.priority-high {
+  background-color: #ffebee;
+  color: var(--danger-color);
+}
+
+.priority-medium {
+  background-color: #fff3e0;
+  color: var(--warning-color);
+}
+
+.priority-low {
+  background-color: #e8f5e9;
+  color: var(--success-color);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  /* Боковая панель */
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    z-index: 1040;
+    min-height: 100vh;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  /* Затемнение фона при открытом меню */
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1039;
+  }
+
+  /* Статистика карточки */
+  .stat-card .stat-value {
+    font-size: 1.5rem;
+  }
+
+  /* Заголовки */
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  /* Карточки */
+  .card {
+    border-radius: 8px;
+  }
+
+  /* Графики - уменьшаем высоту на мобильных */
+  .card-body[style*="height: 300px"] {
+    height: 250px !important;
+  }
+
+  /* Progress bar */
+  .progress {
+    height: 6px;
+  }
+
+  /* Бейджи */
+  .status-badge,
+  .priority-badge {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+
+  /* Навигация */
+  .navbar-brand button {
+    padding: 0;
+    font-size: 1.25rem;
+  }
+
+  /* Dropdown меню */
+  .dropdown-menu {
+    position: absolute !important;
+    right: 0;
+    left: auto;
+  }
+
+  /* Аватар пользователя */
+  .rounded-circle[style*="width: 36px"] {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  /* Скрываем имя пользователя на очень маленьких экранах */
+  @media (max-width: 576px) {
+    .stat-card .stat-value {
+      font-size: 1.25rem;
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.8rem;
+    }
+
+    .card-body[style*="height: 250px"] {
+      height: 200px !important;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+    }
+
+    /* Уменьшаем padding на мобильных */
+    .p-4 {
+      padding: 1rem !important;
+    }
+
+    .g-4 {
+      --bs-gutter-x: 1rem !important;
+    }
+  }
+}
+
+/* Утилиты для мобильного меню */
+.sidebar-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar-toggle {
+    display: block;
+  }
+}
